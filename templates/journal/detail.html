@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Catatan {{ entry.entry_date|date:"j M" }} — SOMNIA{% endblock %}
+{% block content %}<div class="page-shell narrow-shell"><a class="back-link" href="{% url 'journal:index' %}">← Kembali ke jurnal</a><article class="journal-detail"><span class="eyebrow">{{ entry.entry_date|date:"l, j F Y" }}</span><h1>{{ entry.get_mood_display }}</h1>{% if entry.note %}<p class="journal-body">{{ entry.note|linebreaksbr }}</p>{% else %}<p class="muted">Tidak ada catatan tambahan untuk hari ini.</p>{% endif %}
+    {% if entry.activity_labels %}<div class="detail-note"><span class="eyebrow">AKTIVITAS SEBELUM TIDUR</span><div class="tag-list">{% for label in entry.activity_labels %}<span class="tag">{{ label }}</span>{% endfor %}</div></div>{% endif %}
+    <div class="detail-actions"><a class="button button-outline" href="{% url 'journal:edit' entry.pk %}">Edit catatan</a><a class="subtle-link danger-link" href="{% url 'journal:delete' entry.pk %}">Hapus</a></div>
+</article></div>{% endblock %}

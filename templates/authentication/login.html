@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Masuk — SOMNIA{% endblock %}
+{% block content %}
+<section class="auth-layout">
+    <a class="brand auth-brand" href="{% url 'accounts:landing' %}"><span class="brand-mark">s</span><span>SOMNIA</span></a>
+    <div class="auth-content"><span class="eyebrow">SELAMAT DATANG KEMBALI</span><h1>Senang melihatmu lagi.</h1><p class="muted">Masuk untuk melanjutkan perjalanan istirahatmu.</p>
+        <form method="post" class="form-stack">{% csrf_token %}
+            {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
+            <div class="field"><label for="{{ form.username.id_for_label }}">Nama pengguna</label>{{ form.username }}{{ form.username.errors }}</div>
+            <div class="field"><label for="{{ form.password.id_for_label }}">Kata sandi</label>{{ form.password }}{{ form.password.errors }}</div>
+            <div class="form-row-end"><a class="subtle-link" href="{% url 'accounts:password_reset' %}">Lupa kata sandi?</a></div>
+            <button class="button button-primary button-wide" type="submit">Masuk</button>
+        </form>
+        <p class="auth-switch">Belum punya akun? <a href="{% url 'accounts:register' %}">Daftar sekarang</a></p>
+    </div>
+</section>
+{% endblock %}

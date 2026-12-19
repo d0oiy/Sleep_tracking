@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Tracking tidur — SOMNIA{% endblock %}
+{% block content %}
+<div class="page-shell narrow-shell">
+    <div class="page-heading"><span class="eyebrow">SLEEP TRACKING</span><h1>Kenali waktu istirahatmu.</h1><p class="muted">Catat waktu mulai dan selesai secara manual. SOMNIA tidak mengukur tahap tidur.</p></div>
+    {% if active %}
+    <section class="active-session">
+        <div class="active-indicator"><span class="pulse-dot"></span> SESI SEDANG BERJALAN</div>
+        <h2>Waktunya beristirahat.</h2><p>Dimulai {{ active.started_at|date:"j F Y · H:i" }}</p>
+        <div class="elapsed" data-elapsed="{{ active.started_at|date:'c' }}">00:00:00</div>
+        <form method="post" action="{% url 'tracking:finish' active.pk %}" class="finish-form">{% csrf_token %}<label class="sr-only" for="sleep-note">Catatan sesi</label><input id="sleep-note" type="text" name="note" maxlength="280" placeholder="Catatan singkat (opsional)"><button class="button button-primary" type="submit">Akhiri sesi tidur</button></form>
+    </section>
+    {% else %}
+    <section class="start-session"><span class="moon-outline">☾</span><h2>Siap menutup hari?</h2><p>Mulai sesi saat kamu bersiap tidur. Akhiri saat kamu bangun untuk menyimpan durasinya.</p><form method="post" action="{% url 'tracking:start' %}">{% csrf_token %}<button class="button button-primary" type="submit">Mulai sesi tidur <span aria-hidden="true">→</span></button></form></section>
+    {% endif %}
+    <section class="history-section"><div class="section-heading"><div><span class="eyebrow">CATATANMU</span><h2>Riwayat tidur</h2></div></div>
+        {% if sessions %}<div class="history-list">{% for session in sessions %}<a class="history-row" href="{% url 'tracking:detail' session.pk %}"><span class="history-date">{{ session.started_at|date:"D, j M" }}<small>{{ session.started_at|date:"H:i" }} – {% if session.ended_at %}{{ session.ended_at|date:"H:i" }}{% else %}berlangsung{% endif %}</small></span><span class="history-value">{% if session.ended_at %}{{ session.duration_hours|floatformat:1 }} jam{% else %}<span class="live-label">Aktif</span>{% endif %}</span><b>→</b></a>{% endfor %}</div>
+        {% else %}<div class="empty-state"><span class="empty-moon">☾</span><h3>Belum ada riwayat</h3><p>Catatan pertamamu akan muncul di sini.</p></div>{% endif %}
+    </section>
+</div>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Beranda — SOMNIA{% endblock %}
+{% block content %}
+<div class="page-shell">
+    <section class="welcome-row">
+        <div><span class="eyebrow">{{ today|date:"l, j F Y" }}</span><h1>Malam yang tenang dimulai dari sini, {{ user.first_name|default:user.username }}.</h1><p class="muted">Tak perlu sempurna. Cukup kenali satu hal kecil tentang dirimu hari ini.</p></div>
+        <a class="button button-primary" href="{% if active_session %}{% url 'tracking:index' %}{% else %}{% url 'tracking:index' %}{% endif %}">{% if active_session %}Lihat sesi aktif{% else %}Mulai tracking{% endif %} <span aria-hidden="true">→</span></a>
+    </section>
+    <section class="dashboard-overview">
+        <div class="overview-block"><div class="section-heading"><span class="eyebrow">ISTIRAHAT TERAKHIR</span><a href="{% url 'tracking:index' %}">Riwayat →</a></div>
+            {% if latest %}<div class="sleep-summary"><span class="large-number">{{ latest.duration_hours|floatformat:1 }}</span><span class="number-unit">jam</span><p>{{ latest.started_at|date:"j M" }} malam · selesai {{ latest.ended_at|date:"H:i" }}</p></div>
+            {% else %}<div class="inline-empty"><span class="empty-moon">☾</span><div><strong>Belum ada catatan tidur</strong><p>Mulai sesi pertamamu kapan pun kamu siap.</p></div></div>{% endif %}
+        </div>
+        <div class="overview-block target-block"><div class="section-heading"><span class="eyebrow">TARGET MALAM INI</span><a href="{% url 'profile:settings' %}">Ubah</a></div><div class="target-number">{{ preference.target_hours|floatformat:"-1" }}<span> jam</span></div><p>Waktu tidur pilihanmu {{ preference.bedtime|time:"H:i" }}</p></div>
+    </section>
+    <section class="dashboard-lower">
+        <div class="mood-summary"><span class="eyebrow">SUASANA HATIMU</span>{% if recent_mood %}<div class="mood-line"><span class="mood-symbol">◌</span><div><strong>{{ recent_mood.get_mood_display }}</strong><p>{{ recent_mood.entry_date|date:"j F" }}{% if recent_mood.note %} · “{{ recent_mood.note|truncatechars:76 }}”{% endif %}</p></div></div>{% else %}<p class="muted">Belum ada check-in. Bagaimana perasaanmu malam ini?</p>{% endif %}<a class="subtle-link" href="{% url 'journal:create' %}">Catat suasana hati <span aria-hidden="true">→</span></a></div>
+        <div class="recommendation"><span class="eyebrow">SARAN KECIL UNTUK MALAM INI</span><h2>Beri jeda pada layar sebelum tidur.</h2><p>Coba letakkan ponsel beberapa menit lebih awal dan biarkan pikiran melambat dengan ritmemu sendiri.</p><a href="{% url 'routine:detail' 'wind-down' %}">Lihat ritual melepas hari <span aria-hidden="true">→</span></a></div>
+    </section>
+    <nav class="quick-links" aria-label="Fitur lainnya"><a href="{% url 'journal:index' %}"><span>✳</span> Jurnal <b>→</b></a><a href="{% url 'routine:index' %}"><span>☾</span> Rutinitas <b>→</b></a><a href="{% url 'insights:home' %}"><span>⌁</span> Insight <b>→</b></a><a href="{% url 'profile:settings' %}"><span>○</span> Preferensi <b>→</b></a></nav>
+</div>
+{% endblock %}

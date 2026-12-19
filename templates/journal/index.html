@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Jurnal & mood — SOMNIA{% endblock %}
+{% block content %}<div class="page-shell narrow-shell"><section class="page-heading heading-with-action"><div><span class="eyebrow">SLEEP JOURNAL & MOOD</span><h1>Dengarkan dirimu.</h1><p class="muted">Catatan kecil dapat membantumu melihat hubungan antara hari dan istirahat.</p></div><a class="button button-primary" href="{% url 'journal:create' %}">Tulis catatan <span>+</span></a></section>
+    {% if entries %}<section class="journal-list"><div class="section-heading"><span class="eyebrow">RIWAYAT JURNAL</span></div>{% for entry in entries %}<a class="journal-row" href="{% url 'journal:detail' entry.pk %}"><span class="journal-date">{{ entry.entry_date|date:"j M" }}<small>{{ entry.entry_date|date:"Y" }}</small></span><span class="journal-mood">{{ entry.get_mood_display }}</span><span class="journal-excerpt">{{ entry.note|default:"Tanpa catatan tambahan"|truncatechars:80 }}</span><b>→</b></a>{% endfor %}</section>
+    {% else %}<section class="empty-state"><span class="empty-moon">✳</span><h2>Ruang ini masih kosong.</h2><p>Mulai dengan satu kata tentang perasaanmu hari ini.</p><a class="subtle-link" href="{% url 'journal:create' %}">Buat catatan pertama →</a></section>{% endif %}
+</div>{% endblock %}

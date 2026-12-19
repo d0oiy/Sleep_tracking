@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} — SOMNIA{% endblock %}
+{% block content %}<div class="page-shell narrow-shell"><a class="back-link" href="{% url 'journal:index' %}">← Kembali ke jurnal</a><div class="page-heading"><span class="eyebrow">SLEEP JOURNAL & MOOD</span><h1>{{ title }}</h1><p class="muted">Tidak ada jawaban benar atau salah. Tulis seperlunya.</p></div>
+    <form method="post" class="form-stack journal-form" data-validate>{% csrf_token %}
+        <div class="field"><label for="{{ form.entry_date.id_for_label }}">Tanggal</label>{{ form.entry_date }}{{ form.entry_date.errors }}</div>
+        <fieldset class="field mood-field"><legend>Bagaimana perasaanmu?</legend><div class="mood-options">{% for value,label in form.fields.mood.choices %}<label class="mood-option"><input type="radio" name="mood" value="{{ value }}" {% if form.mood.value == value %}checked{% endif %} required><span>{{ label }}</span></label>{% endfor %}</div>{{ form.mood.errors }}</fieldset>
+        <div class="field"><label for="{{ form.note.id_for_label }}">Catatan harian <span class="muted">(opsional)</span></label>{{ form.note }}<small class="char-counter" data-counter="id_note">Maksimal 2000 karakter</small>{{ form.note.errors }}</div>
+        <fieldset class="field activity-field"><legend>Aktivitas sebelum tidur <span class="muted">(pilih yang sesuai)</span></legend><div class="activity-options">{% for checkbox in form.activities %}<label class="check-option">{{ checkbox.tag }}<span>{{ checkbox.choice_label }}</span></label>{% endfor %}</div>{{ form.activities.errors }}</fieldset>
+        <div class="form-actions"><a class="subtle-link" href="{% url 'journal:index' %}">Batal</a><button class="button button-primary" type="submit">Simpan catatan</button></div>
+    </form>
+</div>{% endblock %}

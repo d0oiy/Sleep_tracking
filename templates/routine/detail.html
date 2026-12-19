@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}{{ routine.title }} — SOMNIA{% endblock %}
+{% block content %}<div class="page-shell narrow-shell"><a class="back-link" href="{% url 'routine:index' %}">← Semua rutinitas</a><section class="routine-detail"><span class="eyebrow">RUTINITAS · {{ routine.duration }}</span><h1>{{ routine.title }}</h1><p class="lead">{{ routine.description }}</p><ol class="routine-steps">{% for step in routine.steps %}<li>{{ step }}</li>{% endfor %}</ol>
+    {% if routine.slug == "breathing" %}<div class="breathing-tool" data-breathing><div class="breath-orb" data-breath-orb><span data-breath-label>Siap</span></div><p data-breath-count>Ikuti ritmemu sendiri.</p><button class="button button-primary" type="button" data-breath-start>Mulai latihan</button><button class="text-button" type="button" data-breath-stop hidden>Hentikan</button></div>{% endif %}
+    {% if routine.slug == "soundscape" %}<div class="sound-tool"><div class="sound-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p data-sound-status>Suara ambient dibuat langsung di perangkatmu.</p><button class="button button-primary" type="button" data-sound-toggle aria-pressed="false">▶ Putar suara</button><label class="volume-control">Volume <input type="range" min="0" max="0.15" step="0.01" value="0.04" data-sound-volume></label></div>{% endif %}
+    <a class="subtle-link" href="{% url 'routine:index' %}">Pilih rutinitas lain →</a>
+</section></div>{% endblock %}

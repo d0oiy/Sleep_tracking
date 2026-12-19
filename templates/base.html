@@ -1,0 +1,46 @@
+{% load static %}
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111827">
+    <title>{% block title %}SOMNIA — Better Sleep, Better Tomorrow{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/site.css' %}">
+    {% block extra_head %}{% endblock %}
+</head>
+<body
+    {% if user.is_authenticated and sleep_preference %}
+        data-reminder-enabled="{{ sleep_preference.reminder_enabled|yesno:'true,false' }}"
+        data-reminder-time="{{ sleep_preference.reminder_time|time:'H:i' }}"
+    {% endif %}>
+    {% if user.is_authenticated %}
+    <header class="site-header">
+        <a class="brand" href="{% url 'dashboard:home' %}"><span class="brand-mark">s</span><span>SOMNIA</span></a>
+        <button class="menu-toggle" type="button" aria-label="Buka navigasi" aria-expanded="false" data-menu-toggle>☰</button>
+        <nav class="main-nav" data-menu>
+            <a href="{% url 'dashboard:home' %}" class="{% if request.resolver_match.app_name == 'dashboard' %}is-active{% endif %}">Beranda</a>
+            <a href="{% url 'tracking:index' %}" class="{% if request.resolver_match.app_name == 'tracking' %}is-active{% endif %}">Tidur</a>
+            <a href="{% url 'journal:index' %}" class="{% if request.resolver_match.app_name == 'journal' %}is-active{% endif %}">Jurnal</a>
+            <a href="{% url 'routine:index' %}" class="{% if request.resolver_match.app_name == 'routine' %}is-active{% endif %}">Rutinitas</a>
+            <a href="{% url 'insights:home' %}" class="{% if request.resolver_match.app_name == 'insights' %}is-active{% endif %}">Insight</a>
+        </nav>
+        <div class="header-user">
+            <a class="avatar" href="{% url 'profile:settings' %}" aria-label="Pengaturan profil">{{ user.first_name|default:user.username|first|upper }}</a>
+            <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="text-button" type="submit">Keluar</button></form>
+        </div>
+    </header>
+    {% endif %}
+    <main class="{% if user.is_authenticated %}app-main{% else %}public-main{% endif %}">
+        {% if messages %}
+        <div class="messages" role="status">
+            {% for message in messages %}<div class="message message-{{ message.tags }}">{{ message }}</div>{% endfor %}
+        </div>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="site-footer"><span>© {% now "Y" %} SOMNIA</span><span>Ruang kecil untuk malam yang lebih baik.</span></footer>
+    <script src="{% static 'js/site.js' %}" defer></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

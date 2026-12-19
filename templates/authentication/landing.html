@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}SOMNIA — Better Sleep, Better Tomorrow{% endblock %}
+{% block content %}
+<div class="landing-wrap">
+    <div class="landing-nav"><a class="brand" href="{% url 'accounts:landing' %}"><span class="brand-mark">s</span><span>SOMNIA</span></a><div><a class="text-button" href="{% url 'accounts:login' %}">Masuk</a><a class="button button-small button-outline" href="{% url 'accounts:register' %}">Mulai perjalanan</a></div></div>
+    <section class="hero">
+        <div class="hero-copy">
+            <span class="eyebrow"><span class="status-dot"></span> RUANG TENANG UNTUK DIRIMU</span>
+            <h1>Istirahat yang baik dimulai dari <em>memahami diri.</em></h1>
+            <p>SOMNIA menemanimu mengenali pola tidur, mencatat perasaan, dan membangun kebiasaan istirahat yang terasa lebih sehat—satu malam demi satu malam.</p>
+            <div class="hero-actions"><a class="button button-primary" href="{% url 'accounts:register' %}">Mulai gratis <span aria-hidden="true">→</span></a><a class="subtle-link" href="{% url 'accounts:login' %}">Sudah punya akun? Masuk</a></div>
+            <div class="hero-note"><span class="mini-moon">☾</span><span><strong>Tanpa tekanan untuk sempurna.</strong><br>Pelan-pelan saja. Ini perjalananmu.</span></div>
+        </div>
+        <div class="hero-art" aria-label="Ilustrasi langit malam dengan bulan dan bintang">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="moon-shape"></div>
+            <i class="star star-a"></i><i class="star star-b"></i><i class="star star-c"></i><i class="star star-d"></i>
+            <div class="art-caption"><span class="art-line"></span><span>hari ini cukup, esok kita coba lagi</span></div>
+        </div>
+    </section>
+    <section class="landing-features">
+        <div><span class="feature-index">01</span><h2>Kenali polamu</h2><p>Catat waktu istirahat dan lihat kebiasaanmu dari waktu ke waktu.</p></div>
+        <div><span class="feature-index">02</span><h2>Dengarkan perasaan</h2><p>Hubungkan suasana hati dengan refleksi singkat yang terasa ringan.</p></div>
+        <div><span class="feature-index">03</span><h2>Bangun ritualmu</h2><p>Temukan latihan kecil untuk menutup hari dengan lebih tenang.</p></div>
+    </section>
+    <p class="landing-disclaimer">SOMNIA adalah alat pendamping kebiasaan, bukan alat diagnosis atau pengukuran tahap tidur.</p>
+</div>
+{% endblock %}

@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Rutinitas tidur — SOMNIA{% endblock %}
+{% block content %}<div class="page-shell"><div class="page-heading"><span class="eyebrow">BEDTIME ROUTINE</span><h1>Pelankan langkahmu.</h1><p class="muted">Pilih ritual ringan untuk membantu memberi batas lembut antara hari dan waktu istirahat.</p></div>
+    <section class="routine-list">{% for routine in routines %}<a class="routine-row" href="{% url 'routine:detail' routine.slug %}"><span class="routine-number">0{{ forloop.counter }}</span><div><h2>{{ routine.title }}</h2><p>{{ routine.description }}</p></div><span class="routine-duration">{{ routine.duration }}</span><b>→</b></a>{% endfor %}</section>
+    <section class="reminder-strip"><div><span class="eyebrow">PENGINGAT WAKTU TIDUR</span><h2>Ingatkan dirimu untuk mulai melambat.</h2><p class="muted">Atur waktu dan target istirahat sesuai kebutuhanmu.</p></div><a class="button button-outline" href="{% url 'profile:settings' %}">Atur pengingat →</a></section>
+</div>{% endblock %}

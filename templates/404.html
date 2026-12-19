@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Halaman tidak ditemukan — SOMNIA{% endblock %}
+{% block content %}
+<section class="empty-state page-empty">
+    <span class="eyebrow">404 · HALAMAN TIDAK DITEMUKAN</span>
+    <h1>Malam ini, kita ambil jalan lain.</h1>
+    <p>Halaman yang kamu cari tidak tersedia atau sudah dipindahkan.</p>
+    <a class="button button-primary" href="{% if user.is_authenticated %}{% url 'dashboard:home' %}{% else %}{% url 'accounts:landing' %}{% endif %}">Kembali ke beranda</a>
+</section>
+{% endblock %}

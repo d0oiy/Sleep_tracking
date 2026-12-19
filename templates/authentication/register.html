@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Buat akun — SOMNIA{% endblock %}
+{% block content %}
+<section class="auth-layout">
+    <a class="brand auth-brand" href="{% url 'accounts:landing' %}"><span class="brand-mark">s</span><span>SOMNIA</span></a>
+    <div class="auth-content"><span class="eyebrow">MULAI DENGAN LANGKAH KECIL</span><h1>Beri dirimu ruang untuk beristirahat.</h1><p class="muted">Buat akun SOMNIA. Perjalananmu dimulai dari sini.</p>
+        <form method="post" class="form-stack">{% csrf_token %}
+            {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
+            {% for field in form %}<div class="field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.help_text %}<small class="helptext">{{ field.help_text|safe }}</small>{% endif %}{{ field.errors }}</div>{% endfor %}
+            <button class="button button-primary button-wide" type="submit">Buat akun</button>
+        </form>
+        <p class="auth-switch">Sudah bergabung? <a href="{% url 'accounts:login' %}">Masuk</a></p>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Profil & preferensi — SOMNIA{% endblock %}
+{% block content %}<div class="page-shell narrow-shell"><div class="page-heading"><span class="eyebrow">PROFILE & SETTINGS</span><h1>Ruang pribadimu.</h1><p class="muted">Sesuaikan target istirahat, pengingat, dan detail akunmu.</p></div>
+    <form method="post" class="settings-form">{% csrf_token %}
+        <section class="settings-section"><div class="settings-intro"><span class="eyebrow">PROFIL</span><h2>Informasi akun</h2><p class="muted">Kelola nama dan email akunmu.</p></div><div class="settings-fields">{% for field in profile_form %}<div class="field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{{ field.errors }}</div>{% endfor %}</div></section>
+        <section class="settings-section"><div class="settings-intro"><span class="eyebrow">PREFERENSI TIDUR</span><h2>Target yang terasa pas</h2><p class="muted">Preferensi bisa diubah kapan pun sesuai ritme hidupmu.</p></div><div class="settings-fields">
+            {% for field in preference_form %}{% if field.name == "reminder_enabled" %}<label class="toggle-row" for="{{ field.id_for_label }}"><span><strong>Pengingat tidur</strong><small>Notifikasi berjalan saat SOMNIA terbuka.</small></span>{{ field }}</label>
+            {% else %}<div class="field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{{ field.errors }}</div>{% endif %}{% endfor %}
+            {% if preference_form.instance.reminder_enabled %}<div class="notification-permission"><p class="muted">Izinkan notifikasi browser agar pengingat muncul pada waktu yang dipilih.</p><button class="button button-outline" type="button" data-enable-notifications>Izinkan notifikasi browser</button><small data-notification-status aria-live="polite"></small></div>{% endif %}
+        </div></section>
+        <div class="form-actions"><a class="subtle-link" href="{% url 'profile:privacy' %}">Privasi & keamanan →</a><button class="button button-primary" type="submit">Simpan perubahan</button></div>
+    </form>
+    <section class="settings-section security-section"><div class="settings-intro"><span class="eyebrow">AKUN</span><h2>Akses akun</h2></div><div><a class="subtle-link" href="{% url 'accounts:password_reset' %}">Atur ulang kata sandi →</a></div></section>
+</div>{% endblock %}
